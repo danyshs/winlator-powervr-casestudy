@@ -2,12 +2,12 @@
 
 Getting two PC games, **Mewgenics** (OpenGL) and **Slay the Spire 2** (Direct3D 12), to render
 on the GPU of a Pixel 11 Pro XL through [Winlator](https://github.com/brunodev85/winlator), an
-Android app that runs Windows games with Wine and Box64. The Pixel's Tensor G5 moved to an
+Android app that runs Windows games with Wine and Box64. The Pixel's Tensor G6 moved to an
 Imagination **PowerVR** GPU, which the Winlator graphics stack had never been tuned for.
 
-This repo is the write-up, not the code. My fork has about 60 commits on top of upstream
-Winlator. The fixes stay private until I have reviewed them and sent them upstream myself, so
-this page describes the method and the outcomes, not the bugs.
+This repo holds the debugging write-up and timeline. My fork has about 60 commits on top of
+upstream Winlator; the patches stay private until I review and upstream them, so this page
+documents the methodology and outcomes.
 
 Developed with AI-assisted tooling; the investigation, decisions and review are mine.
 
@@ -21,8 +21,6 @@ game ─ D3D12  ──> vkd3d-proton ──> winevulkan ────────
                                                                 v
                                                    PowerVR Vulkan driver
 ```
-
-Every layer is a suspect.
 
 ## Method
 
