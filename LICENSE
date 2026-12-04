@@ -1,4 +1,5 @@
-Copyright (c) 2026 Danysh Soomro. All rights reserved.
+Copyright (c) 2026 Danysh S. All rights reserved.
 
 This repository is published for review only. No license to use, copy, modify or
-distribute it is granted.
+distribute its contents is granted, except the BC6H/BC7 decoder in bptc/, which is
+available under the MIT license (see bptc/LICENSE).

@@ -29,3 +29,29 @@ jobs:
           output=$(bunx markdownlint-cli2 "**/*.md")
           echo "$output"
           echo "$output" | grep -q "Summary: 0 issues" || exit 1
+
+  bptc:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # the decoder's own gates, run the same way as locally: ASan+UBSan tests against the
+      # Mesa oracle, then the mutation gate (every injected fault must fail the tests)
+      - name: Tests
+        run: bptc/tests/run.sh
+      - name: Mutation gate
+        run: python3 bptc/tests/mutate_bptc_decoder.py bptc
+      - name: Bench smoke
+        run: |
+          cc -std=c11 -O2 -I bptc -I bptc/tests/oracle bptc/tests/bench_bptc.c -o /tmp/bench_bptc
+          set -o pipefail
+          output=$(/tmp/bench_bptc)
+          echo "$output"
+          # the bench's own pass line: it must reach the last per-mode row
+          echo "$output" | grep -q "BC7 mode 7" || exit 1
