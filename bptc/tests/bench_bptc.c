@@ -5,9 +5,11 @@
 // per-block decode is pure.
 // Build: cc -std=c11 -O2 -I .. -I oracle bench_bptc.c
 
-// clock_gettime/CLOCK_MONOTONIC are POSIX: strict -std=c11 hides them on glibc unless a
-// POSIX level is requested (macOS declares them regardless)
-#define _POSIX_C_SOURCE 200809L
+// strict -std=c11 hides POSIX on glibc unless a level is requested: this file needs
+// clock_gettime (POSIX) and the Mesa oracle needs ffs (visible under glibc's default source,
+// which a bare _POSIX_C_SOURCE define switches off). _DEFAULT_SOURCE exposes both; macOS
+// declares everything regardless
+#define _DEFAULT_SOURCE
 
 #include <assert.h>
 #include <stdbool.h>
