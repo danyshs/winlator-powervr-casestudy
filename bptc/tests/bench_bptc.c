@@ -5,6 +5,10 @@
 // per-block decode is pure.
 // Build: cc -std=c11 -O2 -I .. -I oracle bench_bptc.c
 
+// clock_gettime/CLOCK_MONOTONIC are POSIX: strict -std=c11 hides them on glibc unless a
+// POSIX level is requested (macOS declares them regardless)
+#define _POSIX_C_SOURCE 200809L
+
 #include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
